@@ -1,0 +1,18 @@
+name: OpenCode installation check
+on:
+  push:
+    branches: [coordinator-bootstrap]
+    paths: ['.github/workflows/opencode-check.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - name: Install official CLI in isolated runner
+        run: |
+          npm install --prefix "$RUNNER_TEMP/meridiano-opencode" @opencode/cli
+          "$RUNNER_TEMP/meridiano-opencode/node_modules/.bin/opencode" --version
+          "$RUNNER_TEMP/meridiano-opencode/node_modules/.bin/opencode" --help
