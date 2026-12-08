@@ -1,0 +1,20 @@
+name: Graphify installation check
+on:
+  push:
+    branches: [coordinator-bootstrap]
+    paths: ['.github/workflows/graphify-check.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - name: Install official package and verify CLI
+        run: |
+          python3 -m venv "$RUNNER_TEMP/graphify"
+          source "$RUNNER_TEMP/graphify/bin/activate"
+          python -m pip install graphifyy
+          graphify --version
+          graphify --help
