@@ -1,0 +1,15 @@
+name: Meridiano infrastructure smoke test
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Check runtime
+        run: |
+          python3 --version
+          ffmpeg -version | head -n 1
+          python3 -c 'import sqlite3; print(sqlite3.sqlite_version)'
